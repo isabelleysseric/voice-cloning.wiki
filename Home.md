@@ -1,5 +1,3 @@
-Welcome to the voice-cloning wiki!
-
 <p align="center">
   <h1>Synthese vocale avec conditionnement<br>
 </p>
