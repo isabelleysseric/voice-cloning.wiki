@@ -15,10 +15,8 @@
 <br/>
 
 
-## Equipe
-- [Isabelle Eysseric](https://github.com/isabelleysseric)
-- Valdez Fritz Essoh
-- Olivier Flamand
+## Auteur
+[Isabelle Eysseric](https://github.com/isabelleysseric)
 <br/>
 <br/>
 
