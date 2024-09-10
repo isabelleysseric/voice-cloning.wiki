@@ -1,5 +1,5 @@
 <p align="center">
-  <h1>Synthese vocale avec conditionnement<br>
+  <h1>Speech synthesis with speech conditioning<br>
 </p>
 <p align="center">
   <img src="https://github.com/isabelleysseric/voice-cloning/blob/main/output/test_model_image.png" />
@@ -23,73 +23,73 @@
 
 ## Resume
 
-<p align="justify">Dans le domaine de la radiodiffusion, la qualité des fichiers audio est très primordiale. Il arrive dans certaines situations que le contenu ou la qualité des enregistrements soient affectés au point d'être inutilisables. Le locuteur ne pouvant pas toujours réenregistrer l'émission, celle-ci se voit être annulée. Un système de synthèse vocale avec conditionnement de la voix pourrait pallier ce problème en recréant la voix de l'animateur à partir de simples transcriptions textuelles. Cette étude se concentre sur le développement d'un système de clonage de voix à partir d'un très petit jeu de données mais complet, couvrant l'intégralité des phonèmes de la langue cible.  Le processus compte la préparation des données, son traitement, l'entraînement du modèle et son évaluation. Ce modèle a démontré une efficacité, atteignant une perte moyenne de 1.02 en un laps de temps très court. Cette performance est prometteuse et suggère la possibilité d'amélioration futures dans le domaine de la synthèse vocal sur de petits ensemble de données.</p>
+<p align="justify">In the field of broadcasting, the quality of audio files is very important. In some situations, the content or quality of the recordings is affected to the point of being unusable. Since the speaker cannot always re-record the program, it is canceled. A speech synthesis system with speech conditioning could overcome this problem by recreating the voice of the host from simple text transcriptions. This study focuses on the development of a voice cloning system from a very small but complete dataset, covering all the phonemes of the target language. The process includes data preparation, data processing, model training and evaluation. This model has demonstrated efficiency, achieving an average loss of 1.02 in a very short time. This performance is promising and suggests the possibility of future improvements in the field of speech synthesis on small datasets.</p>
 <br/>
 <br/>
 
 
 ## Introduction
 
-<p align="justify">La synthèse vocale a beaucoup évoluée ces derniers temps avec les grandes avancées dans le domaine de l'intelligence artificielle et le traitement de la langue naturelle. On la retrouve dans plusieurs applications allant de l'assistance vocale, les livres audio ou encore la traduction à voix haute et en temps réelle. <br/><br/>
+<p align="justify">Speech synthesis has evolved a lot in recent times with the great advances in the field of artificial intelligence and natural language processing. It is found in several applications ranging from voice assistance, audio books or even real-time translation out loud.<br/><br/>
 
-Le conditionnement de la voix, qui permet d'imiter des voix spécifiques, vient augmenter les possibilités dans les secteurs de la communication et du divertissement.  Cette technologie offre des solutions pratiques dans des situations où les enregistrements vocaux sont de très mauvaise qualité voir même indisponibles.<br/><br/>
+Voice conditioning, which allows to imitate specific voices, increases the possibilities in the communication and entertainment sectors. This technology offers practical solutions in situations where voice recordings are of very poor quality or even unavailable.<br/><br/>
 
-Le défi majeur avec la synthèse vocale est l'entraînement de modèles de haute qualité sur des jeux de données limités. Ces systèmes ont besoin de grande quantités de données afin de produire des résultats naturels. La capacité à conditionner efficacement la voix cible reste une tâche complexe.<br/><br/>
+The major challenge with speech synthesis is the training of high-quality models on limited datasets. These systems need large amounts of data in order to produce natural results. The ability to effectively condition the target voice remains a complex task.<br/><br/>
 
-Dans ce contexte, l'objectif de mon étude est de développer un système de synthèse vocale conditionné qui puisse être entraîné efficacement sur un petit jeu de donné. En utilisant des techniques d'optimisation et de traitement de la langue, je vise à créer un modèle capable de reproduire fidèlement la voix d'un interlocuteur. <br/><br/>
+In this context, the objective of my study is to develop a conditioned speech synthesis system that can be effectively trained on a small data set. Using optimization and language processing techniques, I aim to create a model that can faithfully reproduce the voice of an interlocutor. <br/><br/>
 
-Ce système pourrait avoir une utilité dans le secteur de la radiodiffusion par exemple, où la reproduction fidèle de la voix est essentielle.</p>
+This system could be useful in the broadcasting sector for example, where faithful reproduction of the voice is essential.</p>
 <br/><br/>
 
 
-## Revue de littérature
+## Literature Review
 
-<p align="justify">LLes modèles traditionnels de synthèse vocale nécessitent de vastes ensembles de données pour l'entraînement de leurs modèles. Dans mon cas, mon système se distingue par le fait d'utiliser de petits jeux de données.<br/><br/>
+<p align="justify">Traditional speech synthesis models require large datasets for training their models. In my case, my system is distinguished by the fact that it uses small datasets.<br/><br/>
 
-Ce processus de synthèse se fait en deux étapes principales: la prédiction de spectrogrammes à partir de textes, suivie de la génération d'audio à partir de ces spectrogrammes. Sur la figure 1, nous pouvons observer l'architecture d'un tel système.<br/><br/>
+This synthesis process is done in two main steps: the prediction of spectrograms from texts, followed by the generation of audio from these spectrograms. In Figure 1, we can observe the architecture of such a system.<br/><br/>
 
-Parmi les modèles à l'état de l'art, Tacotron 2 \cite{TTS}, se distingue par le fait de synthétiser un discours avec un son naturel à partir seulement de transcription textuelles sans aucune information prosodique supplémentaire. À partir du texte d'entrée, il produit des spectrogrammes Mel en utilisant une architecture codeur-décodeur. Comme on peut le voir sur la figure 1, un vocodeur comme WaveNet, HIFI-GAN \cite{hifigan} ou WaveGlow \cite{WaveGlow}  est ensuite appliqué pour générer la parole à partir de la prédiction de ces spectrogrammes.<br/><br/>
+Among the state-of-the-art models, Tacotron 2 \cite{TTS}, stands out by synthesizing natural-sounding speech from textual transcriptions only without any additional prosodic information. From the input text, it produces Mel spectrograms using an encoder-decoder architecture. As can be seen in Figure 1, a vocoder like WaveNet, HIFI-GAN \cite{hifigan} or WaveGlow \cite{WaveGlow} is then applied to generate speech from the prediction of these spectrograms.<br/><br/>
 
-Pour conditionner la voix d'une personne, mon système se base sur les modèles de Nvidia, Tacotron2 et WaveGlow \cite{NvidiaWaveGlow}, tous deux entraînées sur JLSpeech, un grand ensemble de données avec un seul locuteur. Contrairement au modèle d'origine, l'implémentation de Tacotron 2 avec Pytorch utilise Dropout au lieu de zone pour régulariser les couches LSTM \cite{TTSpytorch}.<br/><br/>
+To condition a person's voice, my system relies on Nvidia's models, Tacotron2 and WaveGlow \cite{NvidiaWaveGlow}, both trained on JLSpeech, a large single-speaker dataset. Unlike the original model, the Tacotron 2 implementation with Pytorch uses Dropout instead of zone to regularize the LSTM layers \cite{TTSpytorch}.<br/><br/>
 
-Outre le choix du modèle pré-entraîné, la collecte de données est cruciale afin d'optimiser l'apprentissage de mon modèle sur un petit ensemble de données contrairement aux systèmes traditionnels.</p>
+Besides the choice of the pre-trained model, data collection is crucial in order to optimize the training of my model on a small dataset unlike traditional systems.</p>
 <br/>
 <br/>
 
 
-## Méthodologie
+## Methodology
 
-<p align="justify">Le processus de synthèse vocale a été réalisé en plusieurs étapes afin de produire un système efficace de synthèse vocale.<br/><br/>
+<p align="justify">The speech synthesis process was carried out in several steps in order to produce an efficient speech synthesis system.<br/><br/>
 
-\textbf{Première étape: Préparation et traitement des données}. Pour simplifier la tâche, la langue anglaise a été choisi. Une sélection initiale de phrases, incluant des pangrammes phonétique,  a été effectuée pour couvrir l'ensemble des phonèmes de l'anglais, essentiels à l'apprentissage du modèle.  La collecte de données a permis de rassembler les 59 enregistrements vocaux et leurs transcriptions textuelles correspondantes pour une durée totale de seulement 4 minutes et 6 secondes. Une phase de nettoyage a été appliquée aux enregistrements pour éliminer le bruit de fond, les silences et normaliser le volume audio. Les textes ont été convertis en phonèmes en utilisant le dictionnaire de prononciation CMU et la méthode ARPAbet \cite{CMUarpabet}, suivi de la génération des spectrogrammes correspondants. Pour un fichier audio nous avons donc sa transcription textuelle et son spectrogramme correspondant.<br/><br/>
+\textbf{First step: Data preparation and processing}. To simplify the task, the English language was chosen. An initial selection of sentences, including phonetic pangrams, was made to cover all the phonemes of English, essential for the training of the model. The data collection allowed to gather the 59 voice recordings and their corresponding text transcriptions for a total duration of only 4 minutes and 6 seconds. A cleaning phase was applied to the recordings to remove background noise, silences and normalize the audio volume. The texts were converted into phonemes using the CMU pronunciation dictionary and the ARPAbet method \cite{CMUarpabet}, followed by the generation of the corresponding spectrograms. For an audio file we therefore have its text transcription and its corresponding spectrogram.<br/><br/>
 
-\textbf{Deuxième étape: Modélisation avec Tacotron2}. Tacotron2, un modèle de  synthèse vocale avancé basé sur un mécanisme d'attention, a été utilisé. L'entraînement du modèle s'est concentré sur la conversion de texte en spectrogrammes correspondants. Des validations périodiques ont été effectués afin de surveiller son apprentissage et d'ajuster les hyperparametres. Le calcul de la perte moyenne et la conversion du spectrogramme généré en signal audio avec le vocodeur ont été cruciaux dans cette tâche.<br/><br/>
+\textbf{Second step: Modeling with Tacotron2}. Tacotron2, an advanced speech synthesis model based on an attention mechanism, was used. The training of the model focused on the conversion of text into corresponding spectrograms. Periodic validations were performed in order to monitor its learning and adjust the hyperparameters. The calculation of the average loss and the conversion of the generated spectrogram into an audio signal with the vocoder were crucial in this task.<br/><br/>
 
-\textbf{Troisième étape: Évaluation et optimisation}. Cette dernière étape a impliqué une analyse de la qualité de la voix synthétisée en fonction du texte d'entrée et de sa similitude avec la voix cible. Un test final a été réalisé pour confirmer l'atteinte des objectifs du projet. Ce processus a permis d'obtenir une voix synthétique de haute qualité avec la possibilité d'améliorer le naturel de la voix générée par la suite.</p>
+\textbf{Third step: Evaluation and optimization}. This last step involved an analysis of the quality of the synthesized voice based on the input text and its similarity with the target voice. A final test was performed to confirm the achievement of the project objectives. This process resulted in a high-quality synthetic voice with the possibility of improving the naturalness of the generated voice afterwards.</p>
 <br/>
 <br/>
 
 
-## Résultats
+## Results
 
-<p align="justify">Les résultats du modèle ont permis de montrer l'efficacité de son apprentissage. Comme on peut le voir sur la figure 2, le modèle a démontré une grande capacité à retenir l'information essentielle en seulement 20 epochs. Il a réussi à synthétiser fidèlement la voix cible à partir d'un ensemble de données restreint de seulement 4 minutes d'enregistrements audio. De plus, on peut observer un très bon alignement entre les spectrogrammes et les textes correspondants, ce qui indique un bon apprentissage du modèle.<br/><br/>
+<p align="justify">The model results demonstrated the effectiveness of its learning. As can be seen in Figure 2, the model demonstrated a high capacity to retain essential information in only 20 epochs. It managed to faithfully synthesize the target voice from a restricted dataset of only 4 minutes of audio recordings. In addition, a very good alignment between the spectrograms and the corresponding texts can be observed, which indicates a good learning of the model.<br/><br/>
 
-L'utilisation stratégique de pangrammes phonétiques ainsi que la sélection de modèles pré-entraînés sur un ensemble de données spécifique avec un seul interlocuteur a joué un rôle crucial dans la construction d'un système  robuste. Cette approche a permis de donner au système de synthèse vocale, la capacité à reproduire une voix naturelle et précise en très peu de temps.<br/><br/>
+The strategic use of phonetic pangrams as well as the selection of models pre-trained on a specific dataset with a single interlocutor played a crucial role in building a robust system. This approach allowed to give the speech synthesis system the ability to reproduce a natural and accurate voice in a very short time.<br/><br/>
 
-L'utilisation de pangrammes a permis de couvrir l'intégralité des phonèmes existants de la langue et ainsi permettre un apprentissage complet du modèle. Tandis que l'exploitation des modèles pré-entraînés sur des données cillées à permis d'optimiser le processus d'entraînement du modèle et permettant ainsi de construire un système de synthèse vocale particulièrement efficace.<br/><br/>
+The use of pangrams allowed to cover all the existing phonemes of the language and thus allow a complete learning of the model. While the exploitation of the pre-trained models on eyeballed data allowed to optimize the training process of the model and thus to build a particularly efficient speech synthesis system.<br/><br/>
 
-Ces résultats montrent la possibilité d'améliorations futures dans le domaine de la synthèse vocale. Ce projet apporte une contribution au domaine en explorant de nouvelles approches pour améliorer la fidélité de la voix synthétisée par rapport à la voix d'origine sur des données restreintes.</p>
+These results show the possibility of future improvements in the field of speech synthesis. This project contributes to the field by exploring new approaches to improve the fidelity of the synthesized voice compared to the original voice on restricted data.</p>
 <br/>
 <br/>
 
 
 ## Conclusion
 
-<p align="justify">Les résultats obtenus pour ce projet montre la viabilité du système ainsi que les applications pratiques potentielles, en particulier dans le secteur de la radiodiffusion. La particularité du système de produire une voix synthétisée de qualité à partir d'un très petit jeu de données en un laps de temps très court est très prometteur.<br/><br/>
+<p align="justify">The results obtained for this project show the viability of the system as well as the potential practical applications, particularly in the broadcasting sector. The particularity of the system to produce a quality synthesized voice from a very small data set in a very short time is very promising.<br/><br/>
 
-Cependant, il reste encore quelques défis à relevé comme l'amélioration du naturel de la voix synthétisée ainsi que l'extension de cette technique avec d'autres langues moins communes comme le français ou encore l'intégration de ce système dans des applications en temps réelles.<br/><br/>
+However, there are still some challenges to be overcome such as improving the naturalness of the synthesized voice as well as extending this technique with other less common languages ​​such as French or integrating this system into real-time applications.<br/><br/>
 
-En conclusion, ce projet à permis de jeter les bases pour de futures recherches dans le domaine de la synthèse vocale avec conditionnement et sur des ensembles de données limités. </p>
+In conclusion, this project has laid the foundations for future research in the field of speech synthesis with conditioning and on limited data sets.</p>
 <br/>
 <br/>
 
