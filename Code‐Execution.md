@@ -16,12 +16,12 @@
 <br/>
 <br/>
 
-**Note**: Le notebook `Voice_cloning_Training_with_Tacotron2_and_WaveGlow.ipynb` est à exécuter dans *Google Colab*. Une fois dans Colab, vous avez besoin d'importer le dataset *data_cleaned.zip* dans le dossier courant `/content/`
-Remplacer les fichiers du dossier `/content/TTS-TT2/filelists/` par mes fichiers qui portent le même nom apres avoir installé Tacontron2. Le reste du code s'occupera de le décompresser et de le mettre dans le nouveau dossier `/content/TTS-TT2/wavs/`
-Le programme vous demandera ensuite de charger votre fichier de transcription. Vous lui donnerez le fichier `list.txt`  
+**Note**: The `Voice_cloning_Training_with_Tacotron2_and_WaveGlow.ipynb` notebook is to be run in *Google Colab*. Once in Colab, you need to import the dataset *data_cleaned.zip* into the current folder `/content/`
+Replace the files in the folder `/content/TTS-TT2/filelists/` with my files that have the same name after installing Tacontron2. The rest of the code will take care of unzipping it and putting it in the new folder `/content/TTS-TT2/wavs/`
+The program will then ask you to load your transcription file. You will give it the file `list.txt`  
 
-Les fichiers dans le dossier `input` sont necessaires pour donner en entrée au modele de synthese vocale. On les retrouve aussi à la racine du projet. Les fichiers wavs correspoindent au fichier zip: data_cleaned.zip et les fichiers `list.txt`, `ljs_audio_text_val_filelists.txt`, `ljs_audio_text_val_filelists.txt` et `ljs_audio_text_val_filelists.txt` se retrouvent également à la racine du projet.  
-Les fichiers dans le dossier `output` sont les résultats du modele, pendant et apres l'apprentissage.  
+The files in the `input` folder are necessary to give input to the speech synthesis model. They are also found at the root of the project. The wav files correspond to the zip file: data_cleaned.zip and the files `list.txt`, `ljs_audio_text_val_filelists.txt`, `ljs_audio_text_val_filelists.txt` and `ljs_audio_text_val_filelists.txt` are also found at the root of the project.
+The files in the `output` folder are the results of the model, during and after training.
 
 **TREE**:
 
